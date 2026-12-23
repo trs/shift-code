@@ -1,7 +1,7 @@
 import fetch, { RequestInit, Response } from 'node-fetch';
 import { CookieJar } from 'tough-cookie';
 
-import { FETCH_USER_AGENT } from './const';
+import { FETCH_ACCEPT, FETCH_USER_AGENT } from './const';
 
 import createDebugger from 'debug';
 const debug = createDebugger('fetch');
@@ -34,6 +34,7 @@ export async function request(
 
   init.headers = {
     'user-agent': FETCH_USER_AGENT,
+    'accept': FETCH_ACCEPT,
     ...(init.headers ?? {}),
   };
 

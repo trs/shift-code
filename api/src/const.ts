@@ -2,6 +2,9 @@ export const SHIFT_URL = 'https://shift.gearboxsoftware.com';
 
 export const FETCH_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36';
 
+// SHiFT responds with 403 Forbidden to node-fetch's default accept header (*/*)
+export const FETCH_ACCEPT = 'text/html, */*;q=0.8';
+
 export const SHIFT_SERVICE = [
   'steam',
   'xboxlive',
