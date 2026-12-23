@@ -51,9 +51,17 @@ console.log(`Creating tag: ${tag}`);
 
 git('tag', '-a', tag, '-m', version);
 
-console.log('Creating release commit');
-git('add', '.');
-git('commit', '-m', `chore: release ${name} ${version}`);
+// Bumping a workspace can also update its dependents' manifests and the lockfile
+const { workspaces } = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+git('add', 'yarn.lock', ...workspaces.map((dir) => path.join(dir, 'package.json')));
+
+const staged = execFileSync('git', ['diff', '--cached', '--name-only'], { encoding: 'utf8' }).trim();
+
+// Nothing depends on some packages (e.g. cli), so there may be nothing left to commit
+if (staged) {
+  console.log('Creating release commit');
+  git('commit', '-m', `chore: release ${name} ${version}`);
+}
 
 git('push', '--tags');
 git('push');
